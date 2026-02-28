@@ -1,0 +1,16 @@
+# PyTorch ve Python
+__pycache__/
+*.pyc
+.env
+venv/
+env/
+
+# İndirilen Veri Setleri
+data/
+
+# Quarto ve Positron geçici dosyaları
+.quarto/
+*_files/
+*.html
+/.quarto/
+**/*.quarto_ipynb
