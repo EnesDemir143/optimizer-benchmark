@@ -1,0 +1,43 @@
+---
+title: "Visualizing Optimizer Dynamics: Swin ve DINOv2 Benchmark"
+author: "Enes Demir"
+date: today
+format: 
+  html:
+    theme: cosmo
+    code-fold: true
+    toc: true
+    toc-depth: 2
+execute:
+  warning: false
+  message: false
+---
+
+
+## 1. Ortam Hazırlığı ve Donanım
+
+Modern optimizasyon algoritmalarının Vision Transformer (ViT) mimarileri üzerindeki etkisini inceleyeceğimiz bu çalışmada, ilk olarak ortamımızı hazırlıyoruz.
+
+```{python}
+import torch
+import torch.nn as nn
+import torchvision
+import torchvision.transforms as transforms
+import timm
+import matplotlib.pyplot as plt
+import seaborn as sns
+import copy
+
+# Grafik stilleri
+sns.set_theme(style="whitegrid")
+plt.rcParams['figure.figsize'] = (10, 6)
+
+# Dinamik cihaz seçimi
+if torch.backends.mps.is_available():
+    device = torch.device("mps")
+elif torch.cuda.is_available():
+    device = torch.device("cuda")
+else:
+    device = torch.device("cpu")
+
+print(f"Aktif işlem cihazı: {device}")
